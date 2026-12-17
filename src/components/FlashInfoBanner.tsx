@@ -50,9 +50,9 @@ export default function FlashInfoBanner() {
                                 </span>
 
                                 <div className="text-xs sm:text-sm text-zinc-100 font-medium leading-snug">
-                                    <span className="font-bold text-white">Transavia vient encore d&apos;annuler ses vols pour tout le mois de janvier.</span>{' '}
+                                    <span className="font-bold text-white">Information importante — Vols Transavia (janvier) :</span>{' '}
                                     <span className="text-amber-200 font-semibold">
-                                        Si vous êtes inscrits à cette période, nous vous prions de nous contacter au plus vite pour qu&apos;on vous propose une solution alternative.
+                                        la compagnie a annulé l&apos;ensemble de ses vols sur tout le mois de janvier. Si votre départ est prévu sur cette période, merci de nous contacter dans les plus brefs délais afin que nous puissions vous proposer une solution alternative.
                                     </span>
                                 </div>
                             </div>
@@ -160,10 +160,10 @@ export default function FlashInfoBanner() {
                                     <span>Périmètre des perturbations aériennes</span>
                                 </div>
                                 <p>
-                                    La compagnie <strong>Transavia</strong> vient encore d&apos;annuler l&apos;ensemble de ses vols pour <strong>tout le mois de janvier</strong>.
+                                    La compagnie <strong>Transavia</strong> a procédé à l&apos;annulation de l&apos;ensemble de ses vols pour <strong>tout le mois de janvier</strong>.
                                 </p>
                                 <p className="text-amber-200 text-xs font-medium">
-                                    Si vous êtes inscrits à cette période, nous vous prions de nous contacter au plus vite afin que nous puissions vous proposer une solution alternative.
+                                    Si votre départ est prévu sur cette période, nous vous prions de bien vouloir nous contacter dans les plus brefs délais afin qu&apos;une solution alternative adaptée vous soit proposée.
                                 </p>
                             </div>
 
