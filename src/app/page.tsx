@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import BentoLandingHub from '@/components/BentoLandingHub';
+import FlashInfoBanner from '@/components/FlashInfoBanner';
 import ThemeSelector from '@/components/ThemeSelector';
 
 export const metadata: Metadata = {
@@ -65,6 +66,9 @@ export default function Home() {
             <div className="fixed bottom-6 right-6 z-50">
                 <ThemeSelector />
             </div>
+
+            {/* Flash Info Transavia (Accueil uniquement) */}
+            <FlashInfoBanner />
 
             {/* Bento Grid Hub */}
             <BentoLandingHub />

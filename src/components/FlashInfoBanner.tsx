@@ -1,8 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { AlertTriangle, CheckCircle2, Clock, MessageSquare, Phone, X, ChevronRight, Info, ShieldAlert } from 'lucide-react';
-import { getTransaviaAlertWhatsAppUrl, AGENCY_WHATSAPP_PHONE } from '@/lib/utils/phone';
+import { AlertTriangle, CheckCircle2, Clock, MessageSquare, Phone, X, Info, ShieldAlert } from 'lucide-react';
+import { getTransaviaAlertWhatsAppUrl } from '@/lib/utils/phone';
+
+const FLASH_INFO_STORAGE_KEY = 'omrayanair-transavia-alert-dismissed-janvier';
 
 export default function FlashInfoBanner() {
     const [isDismissed, setIsDismissed] = useState(false);
@@ -11,7 +13,7 @@ export default function FlashInfoBanner() {
 
     useEffect(() => {
         setIsMounted(true);
-        const storedDismissed = sessionStorage.getItem('omrayanair-transavia-alert-dismissed-31dec');
+        const storedDismissed = sessionStorage.getItem(FLASH_INFO_STORAGE_KEY);
         if (storedDismissed === 'true') {
             setIsDismissed(true);
         }
@@ -19,12 +21,12 @@ export default function FlashInfoBanner() {
 
     const handleDismiss = () => {
         setIsDismissed(true);
-        sessionStorage.setItem('omrayanair-transavia-alert-dismissed-31dec', 'true');
+        sessionStorage.setItem(FLASH_INFO_STORAGE_KEY, 'true');
     };
 
     const handleRestore = () => {
         setIsDismissed(false);
-        sessionStorage.removeItem('omrayanair-transavia-alert-dismissed-31dec');
+        sessionStorage.removeItem(FLASH_INFO_STORAGE_KEY);
     };
 
     if (!isMounted) return null;
@@ -48,23 +50,23 @@ export default function FlashInfoBanner() {
                                 </span>
 
                                 <div className="text-xs sm:text-sm text-zinc-100 font-medium leading-snug">
-                                    <span className="font-bold text-white">Annulation de tous les vols Transavia</span>{' '}
-                                    <span className="text-amber-300 font-semibold">(jusqu&apos;au 31/12 inclus)</span>{' '}
-                                    <span className="text-zinc-300 hidden md:inline">au départ de</span>{' '}
-                                    <span className="font-bold text-white hidden md:inline">Lyon, Marseille et Paris-Orly</span>.
+                                    <span className="font-bold text-white">Transavia vient encore d&apos;annuler ses vols pour tout le mois de janvier.</span>{' '}
+                                    <span className="text-amber-200 font-semibold">
+                                        Si vous êtes inscrits à cette période, nous vous prions de nous contacter au plus vite pour qu&apos;on vous propose une solution alternative.
+                                    </span>
                                 </div>
                             </div>
 
                             {/* Center / Right: Operational Status Badges */}
                             <div className="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs w-full lg:w-auto">
-                                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-semibold">
-                                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                                    <span>Octobre : <strong className="text-emerald-200">100% modifiés & sécurisés</strong></span>
-                                </div>
-
                                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-950/70 border border-amber-500/40 text-amber-300 font-semibold">
                                     <Clock className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                                    <span>Nov. &amp; Déc. : <strong className="text-amber-200">Modifications en cours</strong></span>
+                                    <span>Janvier : <strong className="text-amber-200">Vols annulés</strong></span>
+                                </div>
+
+                                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-semibold">
+                                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                                    <span>Cellule active : <strong className="text-emerald-200">Solutions alternatives</strong></span>
                                 </div>
                             </div>
 
@@ -158,32 +160,32 @@ export default function FlashInfoBanner() {
                                     <span>Périmètre des perturbations aériennes</span>
                                 </div>
                                 <p>
-                                    La compagnie <strong>Transavia</strong> a procédé à l&apos;annulation de l&apos;ensemble de ses vols programmés <strong>jusqu&apos;au 31/12 inclus</strong> (depuis le 16 octobre).
+                                    La compagnie <strong>Transavia</strong> vient encore d&apos;annuler l&apos;ensemble de ses vols pour <strong>tout le mois de janvier</strong>.
                                 </p>
-                                <p className="text-zinc-400 text-xs">
-                                    Aéroports concernés : <strong>Lyon-Saint Exupéry (LYS)</strong>, <strong>Marseille-Provence (MRS)</strong> et <strong>Paris-Orly (ORY)</strong>. Les vols assurés par les autres compagnies partenaires ne sont pas impactés.
+                                <p className="text-amber-200 text-xs font-medium">
+                                    Si vous êtes inscrits à cette période, nous vous prions de nous contacter au plus vite afin que nous puissions vous proposer une solution alternative.
                                 </p>
                             </div>
 
                             {/* Statut Opérationnel */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div className="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 space-y-1.5">
-                                    <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-wider">
-                                        <CheckCircle2 className="w-4 h-4" />
-                                        <span>Départs d&apos;Octobre</span>
-                                    </div>
-                                    <p className="text-xs text-zinc-200">
-                                        <strong>100% modifiés & sécurisés.</strong> Tous les pèlerins dont le départ était prévu en octobre ont d&apos;ores et déjà été replacés sur de nouvelles liaisons fiables.
-                                    </p>
-                                </div>
-
                                 <div className="p-4 rounded-2xl bg-amber-950/40 border border-amber-500/30 space-y-1.5">
                                     <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider">
                                         <Clock className="w-4 h-4" />
-                                        <span>Départs de Novembre &amp; Décembre</span>
+                                        <span>Départs de Janvier</span>
                                     </div>
                                     <p className="text-xs text-zinc-200">
-                                        <strong>Modifications en cours.</strong> Notre cellule logistique procède activement aux réacheminements jusqu&apos;au 31/12 et confirme chaque dossier par ordre de date de départ.
+                                        <strong>Vols Transavia annulés.</strong> Les vols assurés par les autres compagnies partenaires ne sont pas impactés.
+                                    </p>
+                                </div>
+
+                                <div className="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 space-y-1.5">
+                                    <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-wider">
+                                        <CheckCircle2 className="w-4 h-4" />
+                                        <span>Solutions Alternatives</span>
+                                    </div>
+                                    <p className="text-xs text-zinc-200">
+                                        <strong>Prise en charge prioritaire.</strong> Contactez-nous au plus vite pour que nous organisions votre réacheminement dans les meilleures conditions.
                                     </p>
                                 </div>
                             </div>
@@ -191,14 +193,14 @@ export default function FlashInfoBanner() {
                             {/* Consignes aux Pèlerins */}
                             <div className="p-4 rounded-2xl bg-zinc-900/50 border border-white/5 space-y-2">
                                 <h4 className="text-white font-bold text-xs uppercase tracking-wider">
-                                    Ce que vous devez savoir & démarches :
+                                    Ce que vous devez faire dès maintenant :
                                 </h4>
                                 <ul className="space-y-1.5 text-xs text-zinc-300 list-disc list-inside">
                                     <li>
-                                        <strong>Inutile de saturer les standards :</strong> Notre équipe conciergerie contacte personnellement chaque pèlerin et chef de famille par ordre chronologique de départ.
+                                        <strong>Contactez-nous au plus vite :</strong> Écrivez-nous sur WhatsApp ou appelez le <strong>07 52 28 08 90</strong> en précisant votre nom et vos dates de séjour.
                                     </li>
                                     <li>
-                                        <strong>Accompagnement continu :</strong> Votre hôtel et vos réservations sur place en Terre Sainte sont synchronisés avec votre nouveau plan de vol.
+                                        <strong>Accompagnement continu :</strong> Votre hôtel et vos réservations sur place en Terre Sainte seront synchronisés avec votre nouvelle solution de vol.
                                     </li>
                                 </ul>
                             </div>

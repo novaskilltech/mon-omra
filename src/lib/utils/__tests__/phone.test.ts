@@ -53,10 +53,8 @@ describe('Phone formatting utilities for WhatsApp', () => {
         // Check keywords
         const decoded = decodeURIComponent(url);
         expect(decoded).toContain('Transavia');
-        expect(decoded).toContain('Lyon');
-        expect(decoded).toContain('Marseille');
-        expect(decoded).toContain('Paris-Orly');
-        expect(decoded).toContain('31/12');
+        expect(decoded).toContain('janvier');
+        expect(decoded).toContain('solution alternative');
     });
 });
 
